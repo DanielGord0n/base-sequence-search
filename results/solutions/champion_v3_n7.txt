@@ -1,0 +1,8 @@
+7 8 0
+2 4 3 -1
+-1 -1 1 -1 1 1 1 1
+1 -1 1 1 -1 1 1 1
+1 -1 1 1 1 -1 1
+-1 -1 1 1 1 -1 -1
+# BS(8,7), signature (2,4,3,-1). Rows: A, B (length 8), C, D (length 7).
+# Verify: python3 tools/verify_solution.py results/solutions/champion_v3_n7.txt. Provenance of the paper's records: docs/PROVENANCE.md

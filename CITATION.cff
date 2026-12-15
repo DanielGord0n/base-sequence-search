@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+message: "If you use this software or data, please cite the manuscript below."
+title: "Base Sequence Search: code, lane manifests and solution files for base sequences BS(n+1,n)"
+type: software
+authors:
+  - family-names: Gordon
+    given-names: Daniel
+    affiliation: "Wilfrid Laurier University"
+  - family-names: Kotsireas
+    given-names: Ilias
+    affiliation: "Wilfrid Laurier University"
+license: MIT
+date-released: "2026-12-15"
+repository-code: "https://github.com/DanielGord0n/base-sequence-search"
+preferred-citation:
+  type: article
+  title: "An update to the base sequence conjecture"
+  authors:
+    - family-names: Gordon
+      given-names: Daniel
+    - family-names: Kotsireas
+      given-names: Ilias
+  year: 2026
+  notes: "Manuscript. Update this entry with the journal reference when it is published."

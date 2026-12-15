@@ -1,0 +1,8 @@
+30 31 0
+1 -7 6 6
+1 1 1 -1 -1 1 -1 -1 1 1 1 -1 -1 1 -1 -1 -1 1 1 -1 -1 -1 1 -1 1 -1 -1 1 1 1 1
+1 -1 1 -1 1 -1 1 -1 -1 -1 1 -1 -1 -1 -1 1 -1 -1 1 -1 -1 1 -1 -1 -1 1 1 1 1 -1 -1
+1 1 1 1 1 -1 1 -1 1 -1 -1 1 -1 1 1 1 1 1 1 -1 1 -1 -1 -1 1 -1 1 1 -1 -1
+1 1 1 -1 -1 -1 1 1 -1 -1 1 -1 -1 1 1 1 1 1 -1 1 1 1 1 -1 1 1 -1 1 -1 -1
+# BS(31,30), signature (1,-7,6,6). Rows: A, B (length 31), C, D (length 30).
+# Verify: python3 tools/verify_solution.py results/solutions/champion_sa_bs31_30.txt. Provenance of the paper's records: docs/PROVENANCE.md

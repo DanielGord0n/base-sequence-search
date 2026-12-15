@@ -1,0 +1,8 @@
+32 33 0
+1 1 8 8
+1 1 1 -1 1 1 1 -1 1 -1 -1 -1 1 -1 -1 -1 1 -1 -1 1 -1 1 1 -1 1 -1 -1 -1 1 1 1 1 -1
+1 -1 -1 1 -1 -1 -1 1 -1 1 1 1 -1 1 1 1 -1 1 1 -1 1 -1 -1 1 -1 1 1 1 -1 -1 -1 -1 1
+-1 -1 1 -1 1 1 -1 1 1 1 1 -1 -1 -1 -1 1 1 1 -1 1 1 1 -1 1 1 1 1 -1 1 1 1 -1
+-1 -1 1 -1 1 1 -1 1 1 1 1 -1 -1 -1 -1 1 1 1 -1 1 1 1 -1 1 1 1 1 -1 1 1 1 -1
+# BS(33,32), signature (1,1,8,8). Rows: A, B (length 33), C, D (length 32).
+# Verify: python3 tools/verify_solution.py results/solutions/champion_subclass_bs3_32a.txt. Provenance of the paper's records: docs/PROVENANCE.md

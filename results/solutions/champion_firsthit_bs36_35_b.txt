@@ -1,0 +1,8 @@
+35 36 0
+2 -4 1 11
+1 -1 -1 -1 1 -1 -1 -1 -1 1 1 1 1 -1 -1 1 -1 1 -1 1 1 -1 1 1 -1 1 1 1 -1 1 1 1 1 -1 -1 -1
+1 -1 -1 -1 1 -1 -1 -1 1 -1 -1 1 1 -1 1 -1 1 -1 1 -1 -1 1 1 1 -1 -1 -1 -1 -1 1 1 1 1 -1 -1 1
+-1 -1 1 1 1 1 -1 1 -1 -1 1 -1 -1 -1 -1 -1 -1 1 -1 1 1 -1 1 1 -1 -1 1 1 1 1 -1 1 1 1 -1
+-1 -1 1 1 1 1 -1 1 1 1 -1 1 -1 1 -1 -1 1 -1 1 1 1 1 1 -1 1 1 -1 1 1 1 -1 1 1 1 -1
+# BS(36,35), signature (2,-4,1,11). Rows: A, B (length 36), C, D (length 35).
+# Verify: python3 tools/verify_solution.py results/solutions/champion_firsthit_bs36_35_b.txt. Provenance of the paper's records: docs/PROVENANCE.md

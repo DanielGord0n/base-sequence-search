@@ -1,0 +1,8 @@
+11 12 0
+2 4 -5 1
+1 -1 1 -1 1 -1 1 1 -1 -1 1 1
+1 1 -1 1 1 -1 1 1 1 1 -1 -1
+-1 -1 -1 -1 -1 -1 1 1 -1 1 -1
+1 1 -1 1 1 1 -1 -1 -1 -1 1
+# BS(12,11), signature (2,4,-5,1). Rows: A, B (length 12), C, D (length 11).
+# Verify: python3 tools/verify_solution.py results/solutions/champion_v3_n11.txt. Provenance of the paper's records: docs/PROVENANCE.md

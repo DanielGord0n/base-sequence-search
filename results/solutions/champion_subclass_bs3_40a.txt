@@ -1,0 +1,8 @@
+40 41 0
+-3 5 8 8
+1 1 -1 -1 -1 1 -1 1 -1 -1 1 1 -1 -1 -1 -1 -1 -1 1 1 -1 1 -1 -1 1 1 1 1 1 1 -1 1 -1 -1 1 -1 1 -1 -1 -1 1
+1 -1 1 1 1 -1 1 -1 1 1 -1 -1 1 1 1 1 1 1 -1 -1 1 -1 1 1 -1 -1 -1 -1 -1 -1 1 -1 1 1 -1 1 -1 1 1 1 -1
+-1 1 1 1 -1 1 -1 1 1 -1 -1 1 1 1 1 1 1 -1 -1 1 1 -1 -1 1 1 1 1 1 1 -1 1 -1 -1 1 -1 1 -1 -1 -1 1
+-1 1 1 1 -1 1 -1 1 1 -1 -1 1 1 1 1 1 1 -1 -1 1 1 -1 -1 1 1 1 1 1 1 -1 1 -1 -1 1 -1 1 -1 -1 -1 1
+# BS(41,40), signature (-3,5,8,8). Rows: A, B (length 41), C, D (length 40).
+# Verify: python3 tools/verify_solution.py results/solutions/champion_subclass_bs3_40a.txt. Provenance of the paper's records: docs/PROVENANCE.md

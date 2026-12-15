@@ -1,0 +1,7 @@
+*.o
+*.out
+__pycache__/
+*.pyc
+wz_match
+wz_*_bin
+.DS_Store

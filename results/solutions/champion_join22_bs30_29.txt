@@ -1,0 +1,8 @@
+29 30 0
+0 6 9 1
+1 1 -1 -1 -1 -1 1 -1 1 1 1 -1 -1 1 -1 1 -1 -1 1 -1 -1 1 -1 1 1 1 1 -1 -1 1
+1 1 1 1 -1 -1 1 1 1 -1 -1 1 -1 1 -1 1 -1 -1 -1 1 1 1 1 1 1 1 -1 1 -1 -1
+-1 -1 -1 1 1 1 -1 1 1 1 -1 1 1 1 1 1 1 1 1 1 -1 -1 1 1 -1 1 1 -1 -1
+-1 -1 -1 1 1 1 -1 1 -1 1 1 -1 1 -1 1 -1 1 -1 -1 1 1 -1 1 1 -1 1 1 -1 -1
+# BS(30,29), signature (0,6,9,1). Rows: A, B (length 30), C, D (length 29).
+# Verify: python3 tools/verify_solution.py results/solutions/champion_join22_bs30_29.txt. Provenance of the paper's records: docs/PROVENANCE.md
