@@ -1,14 +1,14 @@
 # Base Sequence Search
 
 Search code, verification tools, lane manifests and solution files for **base sequences BS(n+1,n)**, the repository
-accompanying the manuscript *An update to the base sequence conjecture* (D. Gordon, I. Kotsireas).
+accompanying the manuscript *New base sequences BS(45,44), BS(46,45) and BS(47,46): an update to the base sequence conjecture* (D. Gordon, I. Kotsireas).
 
 The campaign constructed the first known base sequences **BS(45,44), BS(46,45) and BS(47,46)**, and re-found
 inequivalent examples of BS(42,41), BS(43,42) and BS(44,43). Every solution in this repository can be verified from the
 definition on a laptop in well under a second.
 
 > **About this copy.** This is a redacted copy of the private repository the searches were run from (exported from its
-> commit `4260c8f`). The private repository also holds login and allocation names, notification settings, the scripts that
+> commit `0f03b41`). The private repository also holds login and allocation names, notification settings, the scripts that
 > submitted and read cluster jobs, daily logs and working notes, so those are left out. Everything that defines or supports
 > the results is here: the solver, the verifier, the lane manifests with every submit line, and the solution files.
 >

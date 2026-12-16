@@ -1,4 +1,4 @@
-# sha256 of every released file that comes from the private working repository (commit 4260c8f) without other changes than plain-ASCII punctuation in comments.
+# sha256 of every released file that comes from the private working repository (commit 0f03b41) without other changes than plain-ASCII punctuation in comments.
 # Check: sha256sum -c SOURCE_SHA256SUMS   (from the repository root)
 abccc748c452e60a613bcdc850f12a04164424f04bd997f20f87e4b05650f3cb  results/reference/wz_table1_bs42_41.txt
 0b3b6f8de1b7ac57ea864cd071ff90accbab0b2cdd7e9c8689ccabc5b4321560  results/reference/wz_table1_bs43_42.txt

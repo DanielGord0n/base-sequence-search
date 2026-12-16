@@ -6,15 +6,12 @@ authors:
   - family-names: Gordon
     given-names: Daniel
     affiliation: "Wilfrid Laurier University"
-  - family-names: Kotsireas
-    given-names: Ilias
-    affiliation: "Wilfrid Laurier University"
 license: MIT
-date-released: "2026-12-15"
+date-released: "2026-12-16"
 repository-code: "https://github.com/DanielGord0n/base-sequence-search"
 preferred-citation:
   type: article
-  title: "An update to the base sequence conjecture"
+  title: "New base sequences BS(45,44), BS(46,45) and BS(47,46): an update to the base sequence conjecture"
   authors:
     - family-names: Gordon
       given-names: Daniel
