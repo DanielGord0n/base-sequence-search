@@ -27,7 +27,8 @@ def own_check(n, n1, sig, seq):
 
 def other_check(seq):
     here = Path(__file__).with_name("verify_npaf.py")
-    cmd = [sys.executable, "-I", str(here)] + [a for k, s in zip("ABCD", seq) for a in (f"--{k}", ",".join(map(str, s)))]
+    # "--A=..." rather than "--A ...": a row can start with -1, which would otherwise be read as an option
+    cmd = [sys.executable, "-I", str(here)] + [f"--{k}=" + ",".join(map(str, s)) for k, s in zip("ABCD", seq)]
     r = subprocess.run(cmd, capture_output=True, text=True, timeout=60)
     return r.returncode == 0 and "PASS" in r.stdout, (r.stdout.strip().splitlines() or [""])[-1]
 
