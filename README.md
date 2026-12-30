@@ -1,20 +1,44 @@
 # Base Sequence Search
 
-Search code, verification tools, lane manifests and solution files for **base sequences BS(n+1,n)**, the repository
-accompanying the manuscript *New base sequences BS(45,44), BS(46,45) and BS(47,46): an update to the base sequence conjecture* (D. Gordon, I. Kotsireas).
+[![checks](https://github.com/DanielGord0n/base-sequence-search/actions/workflows/checks.yml/badge.svg)](https://github.com/DanielGord0n/base-sequence-search/actions/workflows/checks.yml)
 
-The campaign constructed the first known base sequences **BS(45,44), BS(46,45) and BS(47,46)**, and re-found
-inequivalent examples of BS(42,41), BS(43,42) and BS(44,43). Every solution in this repository can be verified from the
-definition on a laptop in well under a second.
+The code and results behind the first known base sequences **BS(45,44)**, **BS(46,45)** and **BS(47,46)**, found in October 2026
+on Canada's national supercomputers.
 
-> **About this copy.** This is a redacted copy of the private repository the searches were run from (exported from its
-> commit `0f03b41`). The private repository also holds login and allocation names, notification settings, the scripts that
-> submitted and read cluster jobs, daily logs and working notes, so those are left out. Everything that defines or supports
-> the results is here: the solver, the verifier, the lane manifests with every submit line, and the solution files.
->
-> Differences from the private repository: em dashes and arrows in source comments are plain ASCII (the code is unchanged;
-> checksums are in `SOURCE_SHA256SUMS`); the allocation name in submit lines and job scripts reads `<ALLOCATION>`; and
-> solution files carry no internal header comments (their provenance is in `docs/PROVENANCE.md`).
+<picture>
+  <source media="(prefers-color-scheme: light)" srcset="docs/img/bs47-light.svg">
+  <img src="docs/img/bs47-dark.svg" width="100%" alt="BS(47,46) drawn as four rows of plus and minus ones">
+</picture>
+
+This is BS(47,46). Bright squares are +1 and faint ones are −1. Slide a copy of each row along by any number of places, multiply
+what lines up, and add it all together: the total is zero for every shift.
+
+The base sequence conjecture says that BS(n+1,n) exists for every n. There's no known proof, so each length has to be settled by
+finding an example. The unbroken list had reached BS(44,43); these three extend it to BS(47,46). They are the first known at
+their lengths, not the longest base sequences known, since some much longer ones can be built from other sequences.
+
+The paper is *New base sequences BS(45,44), BS(46,45) and BS(47,46): an update to the base sequence conjecture*, by Daniel Gordon
+and Ilias Kotsireas. It has been submitted to a journal and hasn't been peer reviewed yet.
+
+## Check it yourself
+
+You need Python 3 and nothing else.
+
+```bash
+git clone https://github.com/DanielGord0n/base-sequence-search
+cd base-sequence-search
+python3 tools/verify_solution.py results/solutions/champion_firsthit_bs4[567]*.txt
+```
+
+```
+PASS  BS(45,44)  signature (-9, -9, 0, 4)  champion_firsthit_bs45_44.txt
+PASS  BS(46,45)  signature (-2, 12, 3, 5)  champion_firsthit_bs46_45.txt
+PASS  BS(47,46)  signature (-1, -5, 4, 12)  champion_firsthit_bs47_46.txt
+```
+
+The script works out every total from the definition twice, once with its own code and once with `tools/verify_npaf.py`. It also
+checks the lengths, the ±1 entries and the row sums. A solution passes only if both agree. To check all of them, use
+`results/solutions/*.txt`.
 
 ## Results
 
@@ -35,17 +59,31 @@ finds by earlier versions of the same program. Their published solutions are in 
 Job-level detail for all six is in [`docs/PROVENANCE.md`](docs/PROVENANCE.md). The other files in `results/solutions/` are
 smaller validation solutions (n up to 40) produced by the same program on the way up.
 
-## Verify a solution
+## How the search works
 
-Needs Python 3 only.
+The mathematics of the two-stage search comes from Wang and Zhu and from Đoković and Kotsireas. The work here is in choosing which
+candidates to visit, in what order, and when to give up on one.
 
-```bash
-python3 tools/verify_solution.py results/solutions/champion_firsthit_bs45_44.txt
-python3 tools/verify_solution.py results/solutions/*.txt        # all of them
-```
+1. Build the shorter pair, C and D, and keep only pairs that meet the known necessary conditions.
+2. Score each pair by how much correlation A and B would still have to cancel. In our measurements, pairs with little left over
+   were several tens of times richer in solutions than average, so they go first.
+3. Try to complete each pair exactly, with a budget of two million search steps. A pair that runs out is recorded as unresolved,
+   not ruled out.
+4. Split the work into lanes. Each lane runs as 177 single-core workers on one node for 12 hours and picks up where it stopped.
 
-The script recomputes every non-periodic autocorrelation from the definition in two independent ways (its own code and
-`tools/verify_npaf.py`) and also checks lengths, ±1 entries and the signature. A solution is accepted only if both agree.
+[`docs/ALGORITHM.md`](docs/ALGORITHM.md) has the detail, and [`docs/PROVENANCE.md`](docs/PROVENANCE.md) has the job, settings and
+timing of each record.
+
+## How AI models were used
+
+- **Running the search.** Each day an unattended Claude Code agent read the finished lanes on four clusters, checked any reported
+  hit with a separate program, sent out the next lanes and logged what it did for a person to review.
+- **Improving the solver.** An OpenAI model proposed exact pruning rules with proof sketches. Each one was tested against small
+  cases that can be searched completely before it was used.
+- **Trusting the result.** No model decides that a solution is right. A program recomputes it from the definition, and the
+  second author also checked the sequences in Maple.
+
+[`docs/WORKFLOW.md`](docs/WORKFLOW.md) describes this as the paper does.
 
 ## Build and run the solver
 
@@ -74,17 +112,16 @@ used `g++ -O3 -march=native -fopenmp` (GCC 12.3). Reproducing the three records 
 | `docs/` | `ALGORITHM.md`, `PROVENANCE.md`, `WORKFLOW.md` |
 | `tests/` | `run_checks.sh` |
 
-## How it works, and how it was run
+## What was left out
 
-- [`docs/ALGORITHM.md`](docs/ALGORITHM.md): the two-stage search, signature classes, ordering and budget, lanes.
-- [`docs/WORKFLOW.md`](docs/WORKFLOW.md): the automated daily procedure, including the use of AI models, described as in the manuscript.
-- [`docs/PROVENANCE.md`](docs/PROVENANCE.md): job, lane, settings and timings of each record.
+This is a redacted copy of the private repository the searches were run from (exported from its
+commit `0f03b41`). The private repository also holds login and allocation names, notification settings, the scripts that
+submitted and read cluster jobs, daily logs and working notes, so those are left out. Everything that defines or supports
+the results is here: the solver, the verifier, the lane manifests with every submit line, and the solution files.
 
-## Not included
-
-Cluster logins, allocation names, notification and automation configuration, daily logs, working notes, and third-party
-papers kept in the working repository. The campaign's runs used the Digital Research Alliance of Canada clusters Fir,
-Rorqual, Nibi and Trillium; the submit lines in `manifests/` show how lanes were launched.
+Differences from the private repository: em dashes and arrows in source comments are plain ASCII (the code is unchanged;
+checksums are in `SOURCE_SHA256SUMS`); the allocation name in submit lines and job scripts reads `<ALLOCATION>`; and
+solution files carry no internal header comments (their provenance is in `docs/PROVENANCE.md`).
 
 ## Citation and licence
 
