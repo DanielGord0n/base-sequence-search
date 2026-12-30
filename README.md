@@ -10,7 +10,7 @@ on Canada's national supercomputers.
   <img src="docs/img/bs47-dark.svg" width="100%" alt="BS(47,46) drawn as four rows of plus and minus ones">
 </picture>
 
-This is BS(47,46). Bright squares are +1 and faint ones are −1. Slide a copy of each row along by any number of places, multiply
+This is BS(47,46). Solid green squares are +1 and faint ones are −1. Slide a copy of each row along by any number of places, multiply
 what lines up, and add it all together: the total is zero for every shift.
 
 The base sequence conjecture says that BS(n+1,n) exists for every n. There's no known proof, so each length has to be settled by
